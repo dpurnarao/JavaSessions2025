@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!-- TestNG XML customised as per the test execution-->
+
+<!--  Parallel execution will be achieved with TestNG
+      if the thread-cound and parallel is not configured then the test will be executed sequentially.
+      Three browser instances will be opened same time and the tests are executed at same during the parallel mode -->
+	
+<!-- Parallel test execution configuration -->
+<suite name="TestNG regression suite" verbose="3" thread-count="3" parallel="tests">
+	
+  <test name="OpenCart searchTest" verbose="2" >      
+	<parameter name="url" value="https://naveenautomationlabs.com/opencart/index.php?route=common/home"/>
+	<parameter name="browser" value="chrome"/>
+	<!-- <parameter name="browser" value="edge"/>-->
+    <classes>
+      <class name="UITests.Se28_01_OpenCartLoginPageTest" />
+    </classes>
+  </test> 
+      
+</suite> 
